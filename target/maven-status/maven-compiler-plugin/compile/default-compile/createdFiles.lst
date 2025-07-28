@@ -1,0 +1,5 @@
+com\parmapweb\inventario\Producto.class
+com\parmapweb\inventario\repository\ProductoRepository.class
+com\parmapweb\inventario\model\Producto.class
+com\parmapweb\inventario\ProductoController.class
+com\parmapweb\inventario\InventarioApplication.class
