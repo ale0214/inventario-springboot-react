@@ -4,36 +4,24 @@
  */
 package com.parmapweb.inventario;
 
+import org.springframework.web.bind.annotation.*;
 import java.util.ArrayList;
 import java.util.List;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 
-@Controller
+@RestController
+@CrossOrigin(origins = "http://localhost:3000")
 public class ProductoController {
 
     private List<Producto> productos = new ArrayList<>();
 
-    @GetMapping("/")
-    public String mostrarFormulario() {
-        return "formulario";
+    @GetMapping("/productos")
+    public List<Producto> obtenerProductos() {
+        return productos;
     }
 
     @PostMapping("/agregar")
-    public String agregarProducto(
-            @RequestParam String nombre,
-            @RequestParam int cantidad,
-            @RequestParam double precio,
-            Model model
-    ) {
-        Producto producto = new Producto(nombre, cantidad, precio);
+    public Producto agregarProducto(@RequestBody Producto producto) {
         productos.add(producto);
-
-        model.addAttribute("producto", producto);
-        model.addAttribute("productos", productos);
-        return "resultado";
+        return producto;
     }
 }
